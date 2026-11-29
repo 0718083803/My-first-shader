@@ -15,7 +15,7 @@
           "channel": 0
         }
       ],
-      "code": "",
+      "code": "void mainImage( out vec4 fragColor, in vec2 fragCoord )\n{\n  vec2 uv = fragCoord / iResolution.xy;\n\n  vec3 neonPink = vec3(1.0, 0.1, 0.6);\n  vec3 electricPurple = vec3(0.5, 0.0, 0.9);\n  vec3 deepNight = vec3(0.02, 0.02, 0.1);\n\n  float t = iTime * 1.5;\n\n  float bend = sin(uv.x * 12.0 + t) * 0.04 + cos(uv.y * 6.0 - t * 0.5) * 0.03;\n  float h = uv.y + bend;\n\n  vec3 col = mix(neonPink, electricPurple, smoothstep(0.0, 0.6, h));\n  col = mix(col, deepNight, smoothstep(0.3, 1.0, h));\n\n  float stripes = 0.8 + 0.2 * sin(h * 80.0 + t * 4.0);\n  col *= mix(stripes, 1.0, h);\n\n  col *= 1.0 - 0.5 * length(uv - 0.5);\n\n  fragColor = vec4(col, 1.0);\n}",
       "name": "Image",
       "description": "",
       "type": "image"
